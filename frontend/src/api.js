@@ -1,4 +1,5 @@
 // Thin wrapper around fetch that attaches the JWT and handles errors.
+export const API_URL = import.meta.env.VITE_API_URL || '';
 const TOKEN_KEY = 'cloud-todo-token';
 
 export function getToken() {
@@ -12,7 +13,7 @@ export function clearToken() {
 }
 
 export async function api(path, { method = 'GET', body } = {}) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_URL}/api${path}`, {
     method,
     headers: {
       'Content-Type': 'application/json',
