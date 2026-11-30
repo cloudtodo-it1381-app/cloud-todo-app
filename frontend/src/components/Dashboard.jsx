@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import { connectSocket } from '../socket';
 import TaskForm from './TaskForm.jsx';
@@ -12,12 +12,22 @@ function sortTasks(list) {
     const da = a.dueDate ? new Date(a.dueDate).getTime() : null;
     const db = b.dueDate ? new Date(b.dueDate).getTime() : null;
     if (da !== db) {
-      if (da === null) return -1;
-      if (db === null) return 1;
+      if (da === null) return 1;   // tasks without a due date go last
+      if (db === null) return -1;
       return da - db;
     }
     return new Date(b.createdAt) - new Date(a.createdAt);
   });
+}
+
+// Does a task satisfy the filters currently selected in the UI?
+function matches(task, f) {
+  const q = f.search.trim().toLowerCase();
+  if (q && !`${task.title} ${task.description || ''}`.toLowerCase().includes(q)) return false;
+  if (f.status === 'active' && task.completed) return false;
+  if (f.status === 'completed' && !task.completed) return false;
+  if (f.priority !== 'all' && task.priority !== f.priority) return false;
+  return true;
 }
 
 export default function Dashboard({ user, onLogout }) {
@@ -25,6 +35,8 @@ export default function Dashboard({ user, onLogout }) {
   const [filters, setFilters] = useState({ search: '', status: 'all', priority: 'all' });
   const [editing, setEditing] = useState(null); // task being edited, or null
   const [error, setError] = useState('');
+  const filtersRef = useRef(filters);
+  useEffect(() => { filtersRef.current = filters; }, [filters]);
 
   // Initial load, re-run when server-side filters change.
   useEffect(() => {
@@ -34,14 +46,18 @@ export default function Dashboard({ user, onLogout }) {
     if (filters.priority !== 'all') params.set('priority', filters.priority);
     api(`/tasks?${params}`)
       .then((d) => setTasks(d.tasks))
-      .catch((e) => setError(e.message));
+      .catch((e) => (e.status === 401 ? onLogout() : setError(e.message)));
   }, [filters]);
 
   // Real-time sync: changes made on any device appear here instantly.
   useEffect(() => {
     const socket = connectSocket();
     socket.on('task:created', (task) =>
-      setTasks((prev) => (prev.some((t) => t._id === task._id) ? prev : sortTasks([task, ...prev])))
+      setTasks((prev) =>
+        prev.some((t) => t._id === task._id) || !matches(task, filtersRef.current)
+          ? prev
+          : sortTasks([task, ...prev])
+      )
     );
     socket.on('task:updated', (task) =>
       setTasks((prev) => sortTasks(prev.map((t) => (t._id === task._id ? task : t))))
