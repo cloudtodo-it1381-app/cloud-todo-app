@@ -1,0 +1,149 @@
+:root {
+  --primary: #0d6e6e;
+  --primary-dark: #0a5656;
+  --accent: #d9a441;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --danger: #c0392b;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(15, 40, 50, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.center-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; color: var(--muted); }
+
+/* ---------- Auth page ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #0d6e6e 0%, #0a4f4f 100%);
+  padding: 20px;
+}
+.auth-card {
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+}
+.auth-subtitle { color: var(--muted); margin-top: 6px; }
+.auth-card form label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; color: var(--text); }
+.auth-card form input { margin-top: 6px; }
+.auth-switch { text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+.link-btn { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; padding: 0; font-size: inherit; }
+
+/* ---------- Layout ---------- */
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { font-size: 1.35rem; margin: 0; }
+.brand-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 9px;
+  background: var(--primary); color: #fff; font-size: 1.1rem;
+}
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; background: var(--card); box-shadow: var(--shadow);
+  position: sticky; top: 0; z-index: 10;
+}
+.user-area { display: flex; align-items: center; gap: 12px; }
+.greeting { color: var(--muted); font-size: 0.95rem; }
+
+.container { max-width: 760px; margin: 24px auto 60px; padding: 0 16px; }
+
+/* ---------- Forms ---------- */
+.task-form { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px; }
+.form-row { margin-bottom: 10px; }
+.form-row:last-child { margin-bottom: 0; }
+.form-row-inline { display: flex; gap: 10px; flex-wrap: wrap; }
+.title-input { font-weight: 600; }
+
+input, select {
+  width: 100%; padding: 10px 12px; font-size: 0.95rem;
+  border: 1px solid #d4d9de; border-radius: 8px; background: #fff; color: var(--text);
+}
+input:focus, select:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: var(--primary); }
+.form-row-inline input[type='date'] { flex: 1 1 140px; width: auto; }
+.form-row-inline select { flex: 1 1 110px; width: auto; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none; border-radius: 8px; padding: 10px 18px; font-size: 0.95rem;
+  font-weight: 600; cursor: pointer; transition: background 0.15s ease;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { background: transparent; color: var(--primary); }
+.btn-ghost:hover { background: rgba(13, 110, 110, 0.08); }
+.btn-danger { background: transparent; color: var(--danger); }
+.btn-danger:hover { background: rgba(192, 57, 43, 0.1); }
+.btn-block { width: 100%; margin-top: 4px; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+/* ---------- Filters ---------- */
+.filter-bar { display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.search-input { flex: 2 1 180px; }
+.filter-bar select { flex: 1 1 120px; width: auto; }
+
+.stats { color: var(--muted); font-size: 0.9rem; margin: 6px 2px 12px; }
+.empty-state { text-align: center; color: var(--muted); background: var(--card); border-radius: var(--radius); padding: 40px 20px; box-shadow: var(--shadow); }
+
+/* ---------- Task list ---------- */
+.task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.task-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px;
+}
+.task-item.completed .task-title { text-decoration: line-through; color: var(--muted); }
+.task-item.completed { opacity: 0.75; }
+.task-check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary); cursor: pointer; }
+.task-body { flex: 1; min-width: 0; }
+.task-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.task-title { font-weight: 600; word-break: break-word; }
+.task-desc { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; word-break: break-word; }
+.task-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.task-actions .btn { padding: 6px 10px; font-size: 0.85rem; }
+
+.badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.3px; }
+.priority-high { background: #fdecea; color: #c0392b; }
+.priority-medium { background: #fdf3e0; color: #b07d1e; }
+.priority-low { background: #e8f4f4; color: #0d6e6e; }
+.badge-date { background: #eef1f4; color: var(--muted); text-transform: none; }
+.badge-overdue { background: #fdecea; color: #c0392b; text-transform: none; }
+
+.error-text { color: var(--danger); font-size: 0.9rem; margin: 8px 0; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 30, 35, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+}
+.modal { background: var(--card); border-radius: 14px; padding: 24px; width: 100%; max-width: 480px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }
+.modal h2 { margin-top: 0; font-size: 1.15rem; }
+
+/* ---------- Responsive: mobile ---------- */
+@media (max-width: 560px) {
+  .topbar { padding: 12px 16px; }
+  .greeting { display: none; }
+  .form-row-inline { flex-direction: column; }
+  .form-row-inline input[type='date'], .form-row-inline select, .form-row-inline .btn { width: 100%; flex: none; }
+  .filter-bar { flex-direction: column; }
+  .search-input, .filter-bar select { width: 100%; flex: none; }
+  .task-item { flex-wrap: wrap; }
+  .task-actions { width: 100%; justify-content: flex-end; }
+}
