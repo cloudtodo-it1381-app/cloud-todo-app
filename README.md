@@ -105,11 +105,12 @@ cd ../backend && npm start                    # serves API + built frontend on :
    build command `npm install`, start command `npm start`.
 3. Add the environment variables `MONGODB_URI` (Atlas string) and `JWT_SECRET` in the Render dashboard.
 
-**Frontend:**
-1. On https://vercel.com import the repo, root directory `frontend`.
-2. Build command `npm run build`, output directory `dist`.
-3. Set the backend URL in `frontend/src/api.js`/`socket.js` (or serve the built frontend
-   from the backend as shown above for a single-service deployment).
+**Frontend (Firebase Hosting):**
+1. In `frontend/`, copy `.env.example` to `.env` and set `VITE_API_URL` to the Render backend URL.
+2. `npm run build`, then `firebase init hosting` (public directory `dist`, single-page app: yes) and `firebase deploy`.
+3. Set `CLIENT_ORIGIN` on Render to the Firebase Hosting URL (CORS).
+4. Set `NODE_ENV=production` and a long random `JWT_SECRET` on Render (the server refuses to start without it).
+   (Alternatively serve the built frontend from the backend for a single-service deployment.)
 
 See the project report for a full step-by-step deployment guide with screenshots.
 
