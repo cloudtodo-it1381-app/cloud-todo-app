@@ -11,6 +11,7 @@ const authRoutes = require('./routes/auth');
 const taskRoutes = require('./routes/tasks');
 
 const PORT = process.env.PORT || 5000;
+require('./middleware/auth').getSecret(); // fail fast if JWT_SECRET is missing in production
 
 async function main() {
   await connectDB();
