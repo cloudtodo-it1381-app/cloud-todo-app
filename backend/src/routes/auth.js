@@ -2,12 +2,12 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-const { authRequired } = require('../middleware/auth');
+const { authRequired, getSecret } = require('../middleware/auth');
 
 const router = express.Router();
 
 function signToken(userId) {
-  return jwt.sign({ userId }, process.env.JWT_SECRET || 'dev-secret-change-me', {
+  return jwt.sign({ userId }, getSecret(), {
     expiresIn: '7d',
   });
 }
