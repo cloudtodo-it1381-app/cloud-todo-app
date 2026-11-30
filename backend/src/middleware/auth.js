@@ -1,5 +1,12 @@
 const jwt = require('jsonwebtoken');
 
+// A real secret is mandatory in production; the fallback is for local development only.
+function getSecret() {
+  if (process.env.JWT_SECRET && process.env.JWT_SECRET !== '<your-long-random-secret-here>') return process.env.JWT_SECRET;
+  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET must be set in production');
+  return 'dev-secret-change-me';
+}
+
 /**
  * Express middleware that protects private routes.
  * Expects: Authorization: Bearer <token>
@@ -13,7 +20,7 @@ function authRequired(req, res, next) {
   }
 
   try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET || 'dev-secret-change-me');
+    const payload = jwt.verify(token, getSecret());
     req.userId = payload.userId;
     next();
   } catch {
@@ -23,7 +30,7 @@ function authRequired(req, res, next) {
 
 /** Verify a JWT and return the payload (used for WebSocket handshakes). */
 function verifyToken(token) {
-  return jwt.verify(token, process.env.JWT_SECRET || 'dev-secret-change-me');
+  return jwt.verify(token, getSecret());
 }
 
-module.exports = { authRequired, verifyToken };
+module.exports = { authRequired, verifyToken, getSecret };
